@@ -50,7 +50,6 @@ class DataProcessor:
                     feature_index = ordinal_features_in_dataset.index(feature)
                     ordinal_features_in_dataset.append(categories[feature_index])
                 
-
                 transformers.append(
                     (
                         "ordinal",
