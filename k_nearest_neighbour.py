@@ -127,7 +127,7 @@ def handle_nearest_neighbour_conductor_menu(dataframe: pandas.DataFrame, normali
                         is_current_k_value_valid = True
                     else:
                         print("\nThe k value must be greater than 0.\n")
-
+                        
             has_menu_been_exited = True
 
         else: 
