@@ -49,7 +49,6 @@ class DataProcessor:
                 )
             )
 
-
     def append_nominal_features_in_dataset_to_transformers(self, raw_features_columns):
         all_nominal_features = self.get_nominal_vales()
 
@@ -89,6 +88,7 @@ class DataProcessor:
             columns=processed_features.columns,
             index=raw_features.index,
         )
+
 
     def get_transformed_normalized_and_encoded_dataframe(self, raw_dataframe: pandas.DataFrame):
         features = raw_dataframe[self.features]
