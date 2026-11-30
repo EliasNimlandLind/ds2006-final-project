@@ -23,7 +23,7 @@ def main():
                                            "6. Classify an unforeseen sample.\n"
                                            "0. Exit the application.\n"
                                            "Enter the choice of how to continue, as an integer: ")
-        main_menu_selected_option = get_valid_user_input_integer(main_menu_option_selection_text, "The choice must be specified as an integer.", 6, 0)
+        main_menu_selected_option = get_valid_user_input_integer(main_menu_option_selection_text, "The choice must be specified as an integer.", 6, -10)
     
         match main_menu_selected_option:
             case 1:
@@ -107,6 +107,9 @@ def main():
             case 0:
                 print("\nExiting...\n")
                 has_menu_been_exited = True
+
+            case -10:
+                print("Happy hallowen")
 
             # This prints an error message if the input is not equal to a predefined case.    
             case _:
