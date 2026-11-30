@@ -10,30 +10,7 @@ class DataProcessor:
     def __init__(self):
         self.raw_dataframe = pandas.DataFrame()
         self.features = []
-        
-        # "remainder=passthrough" is included to avoid encoding numerical values. 
-        # However, an error occurs if only numerical values are present, which is solved by passing the value error in fit_transform.
-        # The assignment of this variable is done in __init__ as there is no need for this to be done outside of an instance of the class
-        # in addition to simplifying the creation of the instance.
-        self.transformer = ColumnTransformer(
-                transformers=[
-                    (
-                        "ordinal",
-                        OrdinalEncoder(categories=self.get_ordinal_values()[0]),
-                        self.get_ordinal_values()[1],
-                    ),
-                    (
-                        "nominal",
-                        OneHotEncoder(
-                            sparse_output=False,
-                        ),
-                        self.get_nominal_vales(),
-                    ),
-                ],
-                remainder="passthrough", 
-                ).set_output(transform="pandas")
-                # "transform=pandas" ensures compatibility between the transformer and dataframes.
-        
+
         self.min_max_scaler = MinMaxScaler()
 
     def get_ordinal_values(self) -> list[str]:
@@ -51,24 +28,65 @@ class DataProcessor:
         
         return nominal_values
 
-    def fit_transform(self, raw_features):
-        self.features = raw_features.columns.tolist()
-        processed_features = None
+    # "remainder=passthrough" is included to avoid encoding numerical values. 
+    # However, an error occurs if only numerical values are present, which is solved by passing the value error in fit_transform.
+    def fit_transform(self, raw_features: pandas.DataFrame):
+            self.features = raw_features.columns.tolist()
 
-        # This will fail if no numerical features are found, however, this means that this operation is not appropriate.
-        # Therefore, will the the variable be set to the raw features, and the dataset assumed to contain solely numerical features.
-        try:
+            categories, all_ordinal_features = self.get_ordinal_values()
+            all_nominal_features = self.get_nominal_vales()
+
+            ordinal_features_in_dataset = []
+            for current_ordinal_feature in all_ordinal_features:
+                if current_ordinal_feature in raw_features.columns:
+                    ordinal_features_in_dataset.append(current_ordinal_feature)
+
+            nominal_features_in_dataset = []
+            for current_nominal_feature in all_nominal_features:
+                if current_nominal_feature in raw_features.columns:
+                    nominal_features_in_dataset.append(current_nominal_feature)
+            
+            transformers = []
+            if ordinal_features_in_dataset:
+                for feature in all_ordinal_features:
+                    feature_index = ordinal_features_in_dataset.index(feature)
+                    ordinal_features_in_dataset.append(categories[feature_index])
+                
+
+                transformers.append(
+                    (
+                        "ordinal",
+                        OrdinalEncoder(categories=categories),
+                        ordinal_features_in_dataset,
+                    )
+                )
+
+            if nominal_features_in_dataset:
+                transformers.append(
+                    (
+                        "nominal",
+                        OneHotEncoder(
+                            sparse_output=False,
+                            handle_unknown="ignore",
+                        ),
+                        nominal_features_in_dataset,
+                    )
+                )
+
+            self.transformer = ColumnTransformer(
+                transformers=transformers,
+                remainder="passthrough",
+            ).set_output(transform="pandas")
+
             processed_features = self.transformer.fit_transform(raw_features)
-        except ValueError:
-            processed_features = raw_features
 
-        return pandas.DataFrame(
-            self.min_max_scaler.fit_transform(processed_features),
-            columns=processed_features.columns,
-            index=raw_features.index,
-        )
+            return pandas.DataFrame(
+                self.min_max_scaler.fit_transform(processed_features),
+                columns=processed_features.columns,
+                index=raw_features.index,
+            )
 
-    def get_transformed_normalized_and_encoded_dataframe(self, raw_dataframe):
+    def get_transformed_normalized_and_encoded_dataframe(self, raw_dataframe: pandas.DataFrame):
         features = raw_dataframe[self.features]
         encoded_features = self.transformer.transform(features)
 

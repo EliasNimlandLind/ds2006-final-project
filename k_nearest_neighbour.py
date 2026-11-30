@@ -206,20 +206,16 @@ def handle_classify_unforeseen_sample_menu(k_nearest_neighbour_conductors: list[
             
             raw_dataframe_loaded_from_file = pandas.read_csv("datasets/unforeseen/unforeseen_sample.csv")
 
-            input_features = pandas.DataFrame()
-
             match classify_unforeseen_sample_input:
                 case 1:
-                    try:
-                        input_features = data_processor.get_transformed_normalized_and_encoded_dataframe(raw_dataframe_loaded_from_file)
-                        has_menu_been_exited = True
-                    except:
-                        print("\nAn error occured when reading the input features, which could be caused by the types in the file not being the same as the ones found in the currently loaded dataset.\n")            
+                    input_features = data_processor.get_transformed_normalized_and_encoded_dataframe(raw_dataframe_loaded_from_file)
+                    has_menu_been_exited = True
                 case 2:
 
                     raw_dataframe_loaded_from_input = pandas.DataFrame(index=[0])
                     
                     current_column_index = 0
+                    raw_dataframe_loaded_from_file = pandas.read_csv("datasets/training/ObesityDataSet_raw_and_data_sinthetic.csv")
                     for current_column_name in raw_dataframe_loaded_from_file.head(1).columns[:-1]:
                         current_column = raw_dataframe_loaded_from_file[
                             raw_dataframe_loaded_from_file.columns[current_column_index]
