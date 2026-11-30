@@ -89,7 +89,6 @@ class DataProcessor:
             index=raw_features.index,
         )
 
-
     def get_transformed_normalized_and_encoded_dataframe(self, raw_dataframe: pandas.DataFrame):
         features = raw_dataframe[self.features]
         encoded_features = self.transformer.transform(features)

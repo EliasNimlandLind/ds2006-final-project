@@ -28,6 +28,7 @@ def main():
         match main_menu_selected_option:
             case 1:
                 dataframe, normalized_and_encoded_dataframe = handle_data_frame_menu(data_processor)
+                
                 print_dataframe_statistics(data_processor, dataframe, normalized_and_encoded_dataframe)
 
                 # "dataframe.shape[0]" returns the number of rows.
@@ -64,7 +65,6 @@ def main():
                     print("\nA configuration for the training was not found or no training has been conducted.\n")
                     continue
         
-
                 handle_confusion_matrix_menu(k_nearest_neighbour_conductors_with_indices)
 
             case 4:
