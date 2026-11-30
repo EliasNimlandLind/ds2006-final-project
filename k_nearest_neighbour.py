@@ -210,8 +210,8 @@ def handle_classify_unforeseen_sample_menu(k_nearest_neighbour_conductors: list[
                 case 1:
                     input_features = data_processor.get_transformed_normalized_and_encoded_dataframe(raw_dataframe_loaded_from_file)
                     has_menu_been_exited = True
+                
                 case 2:
-
                     raw_dataframe_loaded_from_input = pandas.DataFrame(index=[0])
                     
                     current_column_index = 0
