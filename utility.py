@@ -65,10 +65,10 @@ def save_strings_to_file(strings_to_save: list[str], save_file_name = "save_file
     """
     was_all_save_operations_successful = False
     complete_file_name = save_file_name
-
+    
     if not complete_file_name.endswith(file_extension):
         complete_file_name += file_extension
-
+    
     # The usage of "With" minimises errors such as corruption by not requiring manual opening and closing of files.
     try:
         with open(complete_file_name, mode="w") as save_file:
@@ -76,6 +76,7 @@ def save_strings_to_file(strings_to_save: list[str], save_file_name = "save_file
                 save_file.write(current_string_to_save)
 
         was_all_save_operations_successful = True
+
     except IOError as io_error:
         print(f"Input or output error: {io_error}")
     

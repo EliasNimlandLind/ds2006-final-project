@@ -90,8 +90,11 @@ def main():
                     for current_k_nearest_neighbour_conductor in k_nearest_neighbour_conductors_without_indices:
                         model_text_to_save += str(current_k_nearest_neighbour_conductor)
                     texts_to_save.append(model_text_to_save)
-                    
-                    was_all_save_operations_successful = save_strings_to_file(texts_to_save, file_name_input)
+
+                    if file_name_input != "":
+                        was_all_save_operations_successful = save_strings_to_file(texts_to_save, file_name_input)
+                    else:
+                        was_all_save_operations_successful = save_strings_to_file(texts_to_save)
 
                     if was_all_save_operations_successful == True:
                         print("\nThe data was successfully saved.\n")
