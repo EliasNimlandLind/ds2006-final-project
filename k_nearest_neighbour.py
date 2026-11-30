@@ -127,7 +127,7 @@ def handle_nearest_neighbour_conductor_menu(dataframe: pandas.DataFrame, normali
                         is_current_k_value_valid = True
                     else:
                         print("\nThe k value must be greater than 0.\n")
-                        
+
             has_menu_been_exited = True
 
         else: 
@@ -210,9 +210,11 @@ def handle_classify_unforeseen_sample_menu(k_nearest_neighbour_conductors: list[
 
             match classify_unforeseen_sample_input:
                 case 1:
-                    input_features = data_processor.get_transformed_normalized_and_encoded_dataframe(raw_dataframe_loaded_from_file)
-                    has_menu_been_exited = True
-                
+                    try:
+                        input_features = data_processor.get_transformed_normalized_and_encoded_dataframe(raw_dataframe_loaded_from_file)
+                        has_menu_been_exited = True
+                    except:
+                        print("\nAn error occured when reading the input features, which could be caused by the types in the file not being the same as the ones found in the currently loaded dataset.\n")            
                 case 2:
 
                     raw_dataframe_loaded_from_input = pandas.DataFrame(index=[0])
