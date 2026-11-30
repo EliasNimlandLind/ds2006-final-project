@@ -1,4 +1,3 @@
-import numpy
 import pandas
 
 from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, classification_report
@@ -235,7 +234,7 @@ def handle_classify_unforeseen_sample_menu(k_nearest_neighbour_conductors: list[
                             if (target_type == str):
                                 print(possible_choices_text)
 
-                            sanitise_string(current_input_value = input(
+                            current_input_value = sanitise_string(input(
                                 f"Enter value for {current_column_name}: "
                             ))
 
