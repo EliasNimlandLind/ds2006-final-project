@@ -8,13 +8,11 @@ from utility import get_items_as_a_indexed_dictionary, save_strings_to_file, get
 
 
 def main():
-    
     k_nearest_neighbour_conductors_without_indices = []
-    
-    data_processor = DataProcessor()
 
     has_menu_been_exited = False
     while has_menu_been_exited == False:
+        data_processor = DataProcessor()
         main_menu_option_selection_text = ("1. Load a dataset and create a configuration for the training of the classifiers.\n"
                                            "2. Train classifiers.\n"
                                            "3. Show confusion matrix.\n"
