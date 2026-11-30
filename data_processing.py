@@ -31,24 +31,25 @@ class DataProcessor:
 
     def append_ordinal_features_in_dataset_to_transformers(self, raw_features):
         categories, all_ordinal_features = self.get_ordinal_values()
+
         ordinal_features_in_dataset = []
-        
+        ordinal_categories_in_dataset = []
+
         for current_ordinal_feature in all_ordinal_features:
             if current_ordinal_feature in raw_features.columns:
                 ordinal_features_in_dataset.append(current_ordinal_feature)
 
+                ordinal_categories_in_dataset.append(categories[all_ordinal_features.index(current_ordinal_feature)])
+
         if ordinal_features_in_dataset:
-            for current_feature in all_ordinal_features:
-                feature_index = ordinal_features_in_dataset.index(current_feature)
-                ordinal_features_in_dataset.append(categories[feature_index])
-            
             self.transformers.append(
                 (
                     "ordinal",
-                    OrdinalEncoder(categories=categories),
+                    OrdinalEncoder(categories=ordinal_categories_in_dataset),
                     ordinal_features_in_dataset,
                 )
             )
+
 
     def append_nominal_features_in_dataset_to_transformers(self, raw_features):
         all_nominal_features = self.get_nominal_vales()
