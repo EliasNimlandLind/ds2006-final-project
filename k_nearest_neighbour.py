@@ -204,7 +204,9 @@ def handle_classify_unforeseen_sample_menu(k_nearest_neighbour_conductors: list[
             except:
                 print("\nThe number representing an option must be an integer.\n")
             
-            raw_dataframe_loaded_from_file = pandas.read_csv("datasets/training/ObesityDataSet_raw_and_data_sinthetic.csv")
+            raw_dataframe_loaded_from_file = pandas.read_csv("datasets/unforeseen/unforeseen_sample.csv")
+
+            input_features = pandas.DataFrame()
 
             match classify_unforeseen_sample_input:
                 case 1:
