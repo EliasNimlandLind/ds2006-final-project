@@ -71,24 +71,24 @@ class DataProcessor:
             )
 
     def fit_transform(self, raw_features: pandas.DataFrame):
-            self.features = raw_features.columns.tolist()
+        self.features = raw_features.columns.tolist()
 
-            self.append_ordinal_features_in_dataset_to_transformers(raw_features)
-            self.append_nominal_features_in_dataset_to_transformers(raw_features)
+        self.append_ordinal_features_in_dataset_to_transformers(raw_features)
+        self.append_nominal_features_in_dataset_to_transformers(raw_features)
 
-            # "remainder=passthrough" is included to avoid encoding numerical values. 
-            self.transformer = ColumnTransformer(
-                transformers=self.transformers,
-                remainder="passthrough",
-            ).set_output(transform="pandas")
+        # "remainder=passthrough" is included to avoid encoding numerical values. 
+        self.transformer = ColumnTransformer(
+            transformers=self.transformers,
+            remainder="passthrough",
+        ).set_output(transform="pandas")
 
-            processed_features = self.transformer.fit_transform(raw_features)
+        processed_features = self.transformer.fit_transform(raw_features)
 
-            return pandas.DataFrame(
-                self.min_max_scaler.fit_transform(processed_features),
-                columns=processed_features.columns,
-                index=raw_features.index,
-            )
+        return pandas.DataFrame(
+            self.min_max_scaler.fit_transform(processed_features),
+            columns=processed_features.columns,
+            index=raw_features.index,
+        )
 
     def get_transformed_normalized_and_encoded_dataframe(self, raw_dataframe: pandas.DataFrame):
         features = raw_dataframe[self.features]
