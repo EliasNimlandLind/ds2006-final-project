@@ -54,8 +54,9 @@ def handle_data_partitioning_menu(number_of_rows_in_dataframe: int):
                 if (training_split_input + testing_split_input == 100):
                     has_menu_been_exited = True
                 else:
-                    print("training split input + testing split input != 100%")
-                
+                    print("\ntraining split input + testing split input != 100%.\n")
+                    continue
+
                 if (data_partitioning_configuration['data_partitioning_strategy_name'] == data_partitioning_strategy_names.K_FOLD_CROSS_VALIDATION.value):
                     number_of_k_fold_input = 0
                 
