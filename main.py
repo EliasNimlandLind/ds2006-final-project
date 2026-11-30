@@ -59,6 +59,12 @@ def main():
                 print("\nThe classifiers were successfully trained.\n")
             
             case 3:
+                # This is used to avoid trying to execute the training of conductors that have not been initialised, and to display an error message if the conductors are not initialised. 
+                if not k_nearest_neighbour_conductors_without_indices:
+                    print("\nA configuration for the training was not found or no training has been conducted.\n")
+                    continue
+        
+
                 handle_confusion_matrix_menu(k_nearest_neighbour_conductors_with_indices)
 
             case 4:
