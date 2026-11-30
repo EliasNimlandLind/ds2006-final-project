@@ -29,16 +29,15 @@ class DataProcessor:
         
         return nominal_values
 
-    def append_ordinal_features_in_dataset_to_transformers(self, raw_features):
+    def append_ordinal_features_in_dataset_to_transformers(self, raw_features_columns):
         categories, all_ordinal_features = self.get_ordinal_values()
 
         ordinal_features_in_dataset = []
         ordinal_categories_in_dataset = []
 
         for current_ordinal_feature in all_ordinal_features:
-            if current_ordinal_feature in raw_features.columns:
+            if current_ordinal_feature in raw_features_columns:
                 ordinal_features_in_dataset.append(current_ordinal_feature)
-
                 ordinal_categories_in_dataset.append(categories[all_ordinal_features.index(current_ordinal_feature)])
 
         if ordinal_features_in_dataset:
@@ -51,12 +50,12 @@ class DataProcessor:
             )
 
 
-    def append_nominal_features_in_dataset_to_transformers(self, raw_features):
+    def append_nominal_features_in_dataset_to_transformers(self, raw_features_columns):
         all_nominal_features = self.get_nominal_vales()
 
         nominal_features_in_dataset = []
         for current_nominal_feature in all_nominal_features:
-            if current_nominal_feature in raw_features.columns:
+            if current_nominal_feature in raw_features_columns:
                 nominal_features_in_dataset.append(current_nominal_feature)
 
         if nominal_features_in_dataset:
@@ -73,9 +72,9 @@ class DataProcessor:
 
     def fit_transform(self, raw_features: pandas.DataFrame):
         self.features = raw_features.columns.tolist()
-
-        self.append_ordinal_features_in_dataset_to_transformers(raw_features)
-        self.append_nominal_features_in_dataset_to_transformers(raw_features)
+        raw_features_columns = raw_features.columns
+        self.append_ordinal_features_in_dataset_to_transformers(raw_features_columns)
+        self.append_nominal_features_in_dataset_to_transformers(raw_features_columns)
 
         # "remainder=passthrough" is included to avoid encoding numerical values. 
         self.transformer = ColumnTransformer(
