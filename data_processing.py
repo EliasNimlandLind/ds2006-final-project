@@ -28,8 +28,6 @@ class DataProcessor:
         
         return nominal_values
 
-    # "remainder=passthrough" is included to avoid encoding numerical values. 
-    # However, an error occurs if only numerical values are present, which is solved by passing the value error in fit_transform.
     def fit_transform(self, raw_features: pandas.DataFrame):
             self.features = raw_features.columns.tolist()
 
@@ -73,6 +71,7 @@ class DataProcessor:
                     )
                 )
 
+            # "remainder=passthrough" is included to avoid encoding numerical values. 
             self.transformer = ColumnTransformer(
                 transformers=transformers,
                 remainder="passthrough",
